@@ -1,0 +1,90 @@
+{
+  "info": {
+    "_postman_id": "2c9b6d3a-7c1a-4f5d-9c2b-8f6a9d1e3c44",
+    "name": "Habit Tracker API",
+    "description": "Complete API collection for Habit Tracker backend",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create Habit",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"name\": \"Drink 2L water\" }"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/habits",
+          "host": ["{{baseUrl}}"],
+          "path": ["habits"]
+        }
+      }
+    },
+    {
+      "name": "Get All Habits",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/habits",
+          "host": ["{{baseUrl}}"],
+          "path": ["habits"]
+        }
+      }
+    },
+    {
+      "name": "Check In Habit",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/habits/:id/checkin",
+          "host": ["{{baseUrl}}"],
+          "path": ["habits", ":id", "checkin"]
+        }
+      }
+    },
+    {
+      "name": "Get Habit Checkins",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/habits/:id/checkins",
+          "host": ["{{baseUrl}}"],
+          "path": ["habits", ":id", "checkins"]
+        }
+      }
+    },
+    {
+      "name": "Delete Checkin",
+      "request": {
+        "method": "DELETE",
+        "url": {
+          "raw": "{{baseUrl}}/habits/:id/checkin/:date",
+          "host": ["{{baseUrl}}"],
+          "path": ["habits", ":id", "checkin", ":date"]
+        }
+      }
+    },
+    {
+      "name": "Delete Habit",
+      "request": {
+        "method": "DELETE",
+        "url": {
+          "raw": "{{baseUrl}}/habits/:id",
+          "host": ["{{baseUrl}}"],
+          "path": ["habits", ":id"]
+        }
+      }
+    }
+  ]
+}
